@@ -1,0 +1,11 @@
+import jwt from 'jsonwebtoken';
+import dotenv from 'dotenv';
+dotenv.config();
+
+const generarJWT = (id) => {
+    return jwt.sign({id}, process.env.JWT_PALABRA_SECRETA, {
+        expiresIn: '1h'
+    })
+}
+
+export default generarJWT
